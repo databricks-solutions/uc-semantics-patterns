@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.7.0] - 2026-11-28
+## [1.6.1] - 2026-11-28
 ### Added
 - **Period-to-date totals** patterns - Week-to-date and quarter-to-date totals built on numeric period keys, the kind ERP systems and data warehouses often use instead of dates (`19970131` for a day, `199701` for a week, `19971` for a quarter). New fields: `DateKey` (`YYYYMMDD`, used to order the window), `YearWeekNumber` (ISO 8601 `YYYYWW`), `YearQuarterNumber` (`YYYYQ`), and the readable labels `YearWeekLabel` (`1997-W01`) and `YearQuarterLabel` (`1997-Q1`). New measures: `TotalPrice_WTD_Num` and `TotalPrice_QTD_Num`, which are cumulative over `DateKey` and restart at each new week or quarter number. The week key is built from the ISO week-numbering year (`EXTRACT(YEAROFWEEK ...)`), so days that fall in week 1 of the next year (for example, December 30-31, 1996) don't collide with the first week of the current year. The README adds a test query for each measure across the 1996/1997 year change, a table that walks through this edge case, a note that queries must group by `DateKey` (grouping by `OrderDate` as well breaks the running total), and screenshots of the output. The existing YTD/QTD/MTD measures are unchanged, and the Time Intelligence README table now mentions WTD and numeric keys.
 
