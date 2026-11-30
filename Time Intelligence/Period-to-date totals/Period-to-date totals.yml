@@ -71,6 +71,31 @@ fields:
       date_format: year_month_day
       leading_zeros: true
 
+  - name: DateKey
+    display_name: Order Date Key
+    comment: Numeric date key in YYYYMMDD format, e.g. 19970131
+    expr: CAST(DATE_FORMAT(o_orderdate, 'yyyyMMdd') AS INT)
+
+  - name: YearQuarterNumber
+    display_name: Order Year-Quarter Number
+    comment: Numeric year-quarter key in YYYYQ format, e.g. 19971
+    expr: YEAR(o_orderdate) * 10 + QUARTER(o_orderdate)
+
+  - name: YearQuarterLabel
+    display_name: Order Year-Quarter
+    comment: Readable year-quarter label, e.g. 1997-Q1
+    expr: CONCAT(YEAR(o_orderdate), '-Q', QUARTER(o_orderdate))
+
+  - name: YearWeekNumber
+    display_name: Order Year-Week Number
+    comment: Numeric ISO 8601 year-week key in YYYYWW format, e.g. 199701. Uses the ISO week-numbering year, so a week spanning the year change keeps a single key
+    expr: EXTRACT(YEAROFWEEK FROM o_orderdate) * 100 + WEEKOFYEAR(o_orderdate)
+
+  - name: YearWeekLabel
+    display_name: Order Year-Week
+    comment: Readable ISO 8601 year-week label, e.g. 1997-W01. Uses the ISO week-numbering year, like YearWeekNumber
+    expr: CONCAT(EXTRACT(YEAROFWEEK FROM o_orderdate), '-W', LPAD(WEEKOFYEAR(o_orderdate), 2, '0'))
+
   - name: OrderPriority
     display_name: Order Priority
     expr: o_orderpriority
@@ -142,6 +167,46 @@ measures:
         range: cumulative
         semiadditive: last
       - order: Month
+        range: current
+        semiadditive: last
+    format: 
+      type: currency
+      currency_code: USD
+      decimal_places:
+        type: exact
+        places: 2
+      hide_group_separator: false
+      abbreviation: none
+
+  - name: TotalPrice_WTD_Num
+    display_name: Total Price WTD (numeric key)
+    comment: Total Price - Week-to-Date over numeric keys (ISO weeks, Mon-Sun)
+    expr: TotalPrice
+    window:
+      - order: DateKey
+        range: cumulative
+        semiadditive: last
+      - order: YearWeekNumber
+        range: current
+        semiadditive: last
+    format: 
+      type: currency
+      currency_code: USD
+      decimal_places:
+        type: exact
+        places: 2
+      hide_group_separator: false
+      abbreviation: none
+
+  - name: TotalPrice_QTD_Num
+    display_name: Total Price QTD (numeric key)
+    comment: Total Price - Quarter-to-Date over numeric keys
+    expr: TotalPrice
+    window:
+      - order: DateKey
+        range: cumulative
+        semiadditive: last
+      - order: YearQuarterNumber
         range: current
         semiadditive: last
     format: 

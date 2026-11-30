@@ -17,9 +17,9 @@ In this section, we discuss the implementation of common time intelligence patte
 
 ## Table of Contents
 
-| #  | Folder                                                      | Description                                                                     |
-| -- | ----------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| 01 | [Period-to-date totals](./Period-to-date%20totals/)         | Cumulative totals from the start of a period (YTD, QTD, MTD)                    |
-| 02 | [Period-over-period growth](./Period-over-period%20growth/) | Growth vs. the same prior period (YoY, QoQ, MoM, WoW)                           |
-| 03 | [Period-to-date growth](./Period-to-date%20growth/)         | Growth vs. the same point in the prior period (YOYTD, QOQTD, MOMTD, WOWTD)      |
-| 04 | [Moving calculations](./Moving%20calculations/)             | Rolling/trailing window totals and averages (7-day, 1-month, 1-quarter, 1-year) |
+| #  | Folder                                                      | Description                                                                                   |
+| -- | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| 01 | [Period-to-date totals](./Period-to-date%20totals/)         | Cumulative totals from the start of a period (YTD, QTD, MTD, WTD), over dates or numeric keys |
+| 02 | [Period-over-period growth](./Period-over-period%20growth/) | Growth vs. the same prior period (YoY, QoQ, MoM, WoW)                                         |
+| 03 | [Period-to-date growth](./Period-to-date%20growth/)         | Growth vs. the same point in the prior period (YOYTD, QOQTD, MOMTD, WOWTD)                    |
+| 04 | [Moving calculations](./Moving%20calculations/)             | Rolling/trailing window totals and averages (7-day, 1-month, 1-quarter, 1-year)               |
